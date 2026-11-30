@@ -6,12 +6,9 @@
   "k": 205,
   "mt": 48,
   "bitcomplexity": 90.7620938462716,
-  "route": "Route-A (n'=152, ISD=0.05s, threads=64)",
-  "physical_cores": 64,
-  "wall_seconds": 1.056,
-  "core_seconds": 67.6,
-  "core_hours": 0.0188,
-  "peak_rss_mb": 242.9,
+  "route": "Route-A (n'=152, ISD=0.07s, threads=128)",
+  "wall_seconds": 0.986,
+  "peak_rss_mb": 339.9,
   "rref_bit_identical": true,
   "official_checker_output": 1,
   "g_is_irreducible": true,
@@ -40,8 +37,11 @@
   "extra": {
     "nprime": 152,
     "words_sampled": 5628,
-    "isd_seconds": 0.052,
+    "isd_seconds": 0.073,
     "quotient_dim": 9
   },
+  "physical_cores": 64,
+  "core_seconds": 63.1,
+  "core_hours": 0.0175,
   "first_blood": false
 }

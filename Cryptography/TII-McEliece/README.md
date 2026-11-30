@@ -8,9 +8,9 @@
 </p>
 
 Based on binary Goppa codes, the McEliece public-key cryptosystem has stood for nearly five decades, and its two underlying hard problems, syndrome decoding and structural key recovery, form the mathematical foundation of the NIST post-quantum finalist Classic McEliece.
-To benchmark concrete key-recovery security margins across code parameters, the Technology Innovation Institute (TII) established the public **TII McEliece Challenges**, comprising $`206`$ Track-2 public-key recovery instances ($`\lambda_{\text{TII}} \in [22, 255]`$). Recent algebraic attacks, including shortened-dual methods (*CRYPTO 2026*) and primal hold-out solvers (Anthropic), had solved $`41`$ instances with $`\lambda_{\text{TII}} \ge 83`$, requiring hours to days on large CPU or GPU clusters for the hardest cases.
+To benchmark concrete key-recovery security margins across code parameters, the Technology Innovation Institute (TII) established the public **TII McEliece Challenges**, comprising $`206`$ Track-2 public-key recovery instances ($`\lambda_{\text{TII}} \in [22, 255]`$). Recent algebraic attacks, including shortened-dual methods (*CRYPTO 2026*) and primal hold-out solvers (initiated by GIJS), had solved $`41`$ instances with $`\lambda_{\text{TII}} \ge 83`$, requiring hours to days on large CPU or GPU clusters for the hardest cases.
 
-We propose a new primal-shortened Information-Set Decoding ($`\mathsf{ISD}`$) key-recovery algorithm for binary Goppa codes. Across the official Track-2 instances ($`\lambda_{\text{TII}} \in [83, 254]`$), our method recovers $`94`$ private keys in total, solving $`55`$ previously unsolved instances. On previously solved challenges, it improves upon the fastest existing records, including those from *CRYPTO 2026* and Anthropic, with wall-time speedups of up to $`43{,}400\times`$. NIST Classic McEliece remains unaffected.
+We propose a new primal-shortened Information-Set Decoding ($`\mathsf{ISD}`$) key-recovery algorithm for binary Goppa codes. Across the official Track-2 instances ($`\lambda_{\text{TII}} \in [83, 254]`$), our method recovers $`94`$ private keys in total, solving $`55`$ previously unsolved instances. On previously solved challenges, it improves upon existing records, including those from *CRYPTO 2026* and Weis, with wall-time speedups of up to $`43{,}400\times`$. NIST Classic McEliece remains unaffected.
 
 ## Results
 
@@ -26,6 +26,8 @@ We propose a new primal-shortened Information-Set Decoding ($`\mathsf{ISD}`$) ke
 | `TII-254` | $`(223, 8, 12, 127)`$ | $`16.0\text{ h}`$ | $`30.4\text{ s}`$ | $`0.540\text{ core-h}`$ | Shortened ISD | $`1{,}896\times`$ speedup |
 | `TII-165` / `232` / `245` | $`mt \in [104, 112]`$ | *Unsolved* | $`81.2\text{ s}`$–$`41.8\text{ min}`$ | $`1.44`$–$`44.62\text{ core-h}`$ | Shortened ISD | First-Blood |
 | `TII-228` / `TII-250` | $`mt \in \{126, 120\}`$ | *Unsolved* | $`57.1\text{ min}`$ / $`9.20\text{ h}`$ | $`2{,}463`$ / $`66{,}722\text{ core-h}`$ | Shortened ISD | First-Blood |
+
+*Note:* Because our solver is a pure-CPU implementation, the table above primarily compares against prior CPU implementations (such as Weis's $`21.7\text{ h}`$ CPU run on `TII-253`; Vedenev also reported $`14.0\text{ h}`$ using an H200 GPU with $`48`$ CPU threads, while `TII-254` had only a GPU-cluster record). Across differing hardware platforms and resource metrics, speedup figures are approximate and illustrate order-of-magnitude improvements. An independent single-core CPU `HOVER` implementation ([`tii-hover`](https://github.com/CryptoPenguin15/tii-hover)) also reports $`5.5\text{ s}`$ on `TII-83` and $`115\text{ s}`$ ($`1\text{ min }55\text{ s}`$) on `TII-252` on Apple M1 (versus $`1.58\text{ s}`$ and $`90.0\text{ s}`$ here); while our solvers follow a different algorithmic route with dedicated optimizations, differences in CPU platforms (Apple M1 vs. Intel Xeon) and configurations prevent a direct comparison here, and we will provide a detailed unified-hardware comparison in the formal version of the paper.
 
 ## Contact and Citation
 
