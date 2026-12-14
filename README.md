@@ -43,8 +43,8 @@ This repository brings together research papers, technical reports, and open-sou
 - **[A counterexample to Tokareva's conjecture on sums of two bent functions](https://arxiv.org/abs/2610.32239)**<br>
   Oct 2026
 
-- <a name="cryptography"></a>**[Cryptography Research Collection](https://github.com/MiniMax-AI/Cyber/tree/main/Cryptography)**<br>
-  Oct–Nov 2026 · [GitHub](https://github.com/MiniMax-AI/Cyber/tree/main/Cryptography) · [Blog](https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model)
+- <a name="cryptography"></a>**[Cryptography Research Collection](https://github.com/MiniMax-AI/Research/tree/main/Cryptography)**<br>
+  Oct–Nov 2026 · [GitHub](https://github.com/MiniMax-AI/Research/tree/main/Cryptography) · [Blog](https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model)
 
 ## License
 
